@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de horarios | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="module-page">
+
+<main class="module-container">
+
+    <header class="module-topbar">
+        <div class="module-brand">
+            <span class="module-brand-icon">S</span>
+            <div>
+                <strong>SICAE</strong>
+                <small>Panel del especialista</small>
+            </div>
+        </div>
+        <a href="/especialista" class="module-back">Volver al panel</a>
+    </header>
+
+    <section class="module-hero">
+        <span class="module-eyebrow">DISPONIBILIDAD</span>
+        <h1>Gestión de horarios</h1>
+        <p>Organiza tus días y horarios de atención para los estudiantes.</p>
+    </section>
+
+    <% if (mensaje) { %>
+        <div class="module-alert success-message"><%= mensaje %></div>
+    <% } %>
+
+    <% if (error) { %>
+        <div class="module-alert error"><%= error %></div>
+    <% } %>
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">NUEVA DISPONIBILIDAD</span>
+                <h2>Registrar nuevo horario</h2>
+                <p>Define cuándo puedes recibir estudiantes.</p>
+            </div>
+        </div>
+
+        <form action="/horarios/crear" method="POST">
+            <div class="schedule-grid">
+
+                <div>
+                    <label>Día de atención</label>
+                    <select name="dia_semana" required>
+                        <option value="">Seleccionar día</option>
+                        <option value="lunes">Lunes</option>
+                        <option value="martes">Martes</option>
+                        <option value="miercoles">Miércoles</option>
+                        <option value="jueves">Jueves</option>
+                        <option value="viernes">Viernes</option>
+                        <option value="sabado">Sábado</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Hora de inicio</label>
+                    <input type="time" name="hora_inicio" required>
+                </div>
+
+                <div>
+                    <label>Hora de fin</label>
+                    <input type="time" name="hora_fin" required>
+                </div>
+
+                <div>
+                    <label>Duración por atención</label>
+                    <select name="duracion_minutos" required>
+                        <option value="15">15 minutos</option>
+                        <option value="30" selected>30 minutos</option>
+                        <option value="45">45 minutos</option>
+                        <option value="60">60 minutos</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="user-actions">
+                <button type="submit" class="ui-button ui-button-primary">
+                    Registrar horario
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">MI DISPONIBILIDAD</span>
+                <h2>Mis horarios registrados</h2>
+                <p>Consulta y modifica los horarios que has establecido.</p>
+            </div>
+
+            <span class="role-badge">
+                <%= horarios.length %> horarios
+            </span>
+        </div>
+
+        <% if (horarios.length === 0) { %>
+
+            <div class="empty-state">
+                <h3>Aún no tienes horarios registrados</h3>
+                <p>Registra tu primera disponibilidad para comenzar.</p>
+            </div>
+
+        <% } else { %>
+
+            <div class="schedule-list">
+
+                <% horarios.forEach(horario => { %>
+
+                    <article class="schedule-card">
+
+                        <div class="schedule-card-header">
+                            <div>
+                                <span class="module-eyebrow">HORARIO #<%= horario.id_horario %></span>
+                                <h3><%= horario.dia_semana.charAt(0).toUpperCase() + horario.dia_semana.slice(1) %></h3>
+                            </div>
+
+                            <span class="user-status">
+                                <%= horario.activo ? 'Activo' : 'Inactivo' %>
+                            </span>
+                        </div>
+
+                        <form action="/horarios/actualizar/<%= horario.id_horario %>"
+                              method="POST">
+
+                            <div class="schedule-grid">
+
+                                <div>
+                                    <label>Día</label>
+                                    <select name="dia_semana" required>
+                                        <option value="lunes" <%= horario.dia_semana === 'lunes' ? 'selected' : '' %>>Lunes</option>
+                                        <option value="martes" <%= horario.dia_semana === 'martes' ? 'selected' : '' %>>Martes</option>
+                                        <option value="miercoles" <%= horario.dia_semana === 'miercoles' ? 'selected' : '' %>>Miércoles</option>
+                                        <option value="jueves" <%= horario.dia_semana === 'jueves' ? 'selected' : '' %>>Jueves</option>
+                                        <option value="viernes" <%= horario.dia_semana === 'viernes' ? 'selected' : '' %>>Viernes</option>
+                                        <option value="sabado" <%= horario.dia_semana === 'sabado' ? 'selected' : '' %>>Sábado</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label>Hora de inicio</label>
+                                    <input type="time" name="hora_inicio"
+                                           value="<%= String(horario.hora_inicio).slice(0,5) %>" required>
+                                </div>
+
+                                <div>
+                                    <label>Hora de fin</label>
+                                    <input type="time" name="hora_fin"
+                                           value="<%= String(horario.hora_fin).slice(0,5) %>" required>
+                                </div>
+
+                                <div>
+                                    <label>Duración por atención</label>
+                                    <select name="duracion_minutos" required>
+                                        <option value="15" <%= horario.duracion_minutos === 15 ? 'selected' : '' %>>15 minutos</option>
+                                        <option value="30" <%= horario.duracion_minutos === 30 ? 'selected' : '' %>>30 minutos</option>
+                                        <option value="45" <%= horario.duracion_minutos === 45 ? 'selected' : '' %>>45 minutos</option>
+                                        <option value="60" <%= horario.duracion_minutos === 60 ? 'selected' : '' %>>60 minutos</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <div class="schedule-card-actions">
+                                <button type="submit" class="ui-button ui-button-primary">
+                                    Guardar cambios
+                                </button>
+                            </div>
+                        </form>
+
+                        <form action="/horarios/estado/<%= horario.id_horario %>"
+                              method="POST">
+                            <button type="submit" class="ui-button ui-button-secondary">
+                                <%= horario.activo ? 'Desactivar horario' : 'Activar horario' %>
+                            </button>
+                        </form>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+    </section>
+
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">CAMBIOS POR FECHA</span>
+                <h2>Ausencias o ajustes especiales</h2>
+                <p>Modifica únicamente una fecha sin alterar tu horario semanal habitual. Estos cambios se reflejarán en la consulta de los estudiantes.</p>
+            </div>
+        </div>
+
+        <form action="/horarios/excepcion" method="POST">
+            <div class="schedule-grid">
+                <div>
+                    <label for="fecha-excepcion">Fecha</label>
+                    <input type="date" id="fecha-excepcion" name="fecha" required>
+                </div>
+
+                <div>
+                    <label for="tipo-excepcion">Tipo de cambio</label>
+                    <select id="tipo-excepcion" name="tipo" required>
+                        <option value="ausencia">No habrá atención ese día</option>
+                        <option value="horario_especial">Horario diferente</option>
+                    </select>
+                </div>
+
+                <div id="campo-inicio" hidden>
+                    <label for="hora-excepcion-inicio">Nueva hora de inicio</label>
+                    <input type="time" id="hora-excepcion-inicio" name="hora_inicio">
+                </div>
+
+                <div id="campo-fin" hidden>
+                    <label for="hora-excepcion-fin">Nueva hora de fin</label>
+                    <input type="time" id="hora-excepcion-fin" name="hora_fin">
+                </div>
+            </div>
+
+            <div class="user-actions">
+                <button type="submit" class="ui-button ui-button-primary">
+                    Guardar cambio para esa fecha
+                </button>
+            </div>
+        </form>
+
+        <div class="module-panel-heading" style="margin-top: 28px;">
+            <div>
+                <h3>Cambios programados</h3>
+                <p>Al eliminar un cambio, se recupera el horario semanal habitual de esa fecha.</p>
+            </div>
+        </div>
+
+        <% if (!excepciones || excepciones.length === 0) { %>
+            <div class="empty-state">
+                <p>No tienes ausencias ni cambios especiales programados.</p>
+            </div>
+        <% } else { %>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Disponibilidad</th>
+                            <th>Horario</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% excepciones.forEach(ex => { %>
+                            <tr>
+                                <td><%= new Date(String(ex.fecha).slice(0,10) + 'T12:00:00').toLocaleDateString('es-MX') %></td>
+                                <td><%= ex.tipo === 'ausencia' ? 'Sin atención' : 'Horario especial' %></td>
+                                <td>
+                                    <% if (ex.tipo === 'horario_especial') { %>
+                                        <%= String(ex.hora_inicio).slice(0,5) %> a <%= String(ex.hora_fin).slice(0,5) %>
+                                    <% } else { %>
+                                        —
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <form action="/horarios/excepcion/eliminar/<%= ex.id_excepcion %>" method="POST">
+                                        <button type="submit" class="ui-button ui-button-secondary">
+                                            Restablecer
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </section>
+
+    <script>
+        const tipoExcepcion = document.getElementById('tipo-excepcion');
+        const campoInicio = document.getElementById('campo-inicio');
+        const campoFin = document.getElementById('campo-fin');
+        const horaInicio = document.getElementById('hora-excepcion-inicio');
+        const horaFin = document.getElementById('hora-excepcion-fin');
+
+        function actualizarCamposExcepcion() {
+            const esHorarioEspecial = tipoExcepcion.value === 'horario_especial';
+            campoInicio.hidden = !esHorarioEspecial;
+            campoFin.hidden = !esHorarioEspecial;
+            horaInicio.required = esHorarioEspecial;
+            horaFin.required = esHorarioEspecial;
+        }
+
+        tipoExcepcion.addEventListener('change', actualizarCamposExcepcion);
+        actualizarCamposExcepcion();
+
+        const fechaExcepcion = document.getElementById('fecha-excepcion');
+        const hoy = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'America/Tijuana',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).format(new Date());
+        fechaExcepcion.min = hoy;
+    </script>
+
+    <footer class="module-footer">
+        SICAE · Sistema de Gestión de Citas y Atención Estudiantil
+    </footer>
+
+</main>
+</body>
+</html>

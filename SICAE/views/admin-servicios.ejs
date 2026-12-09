@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="module-page">
+
+<main class="module-container">
+
+    <header class="module-topbar">
+        <div class="module-brand">
+            <span class="module-brand-icon">S</span>
+            <div>
+                <strong>SICAE</strong>
+                <small>Administración</small>
+            </div>
+        </div>
+        <a href="/admin" class="module-back">Volver al panel</a>
+    </header>
+
+    <section class="module-hero">
+        <span class="module-eyebrow">ADMINISTRACIÓN DEL SISTEMA</span>
+        <h1>Gestión de servicios</h1>
+        <p>Administra los servicios disponibles para los estudiantes.</p>
+    </section>
+
+    <% if (mensaje) { %>
+        <div class="module-alert success-message"><%= mensaje %></div>
+    <% } %>
+
+    <% if (error) { %>
+        <div class="module-alert error"><%= error %></div>
+    <% } %>
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">NUEVO REGISTRO</span>
+                <h2>Registrar nuevo servicio</h2>
+                <p>Agrega un servicio al catálogo de SICAE.</p>
+            </div>
+        </div>
+
+        <form method="POST" action="/admin/servicios/crear">
+            <div class="service-form">
+                <div>
+                    <label>Nombre del servicio</label>
+                    <input type="text" name="nombre" maxlength="80" required>
+                </div>
+
+                <div>
+                    <label>Descripción</label>
+                    <textarea name="descripcion" rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="user-actions">
+                <button type="submit" class="ui-button ui-button-primary">
+                    Registrar servicio
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">CATÁLOGO</span>
+                <h2>Servicios registrados</h2>
+                <p>Consulta y modifica los servicios existentes.</p>
+            </div>
+
+            <span class="role-badge">
+                <%= servicios.length %> registrados
+            </span>
+        </div>
+
+        <% if (servicios.length === 0) { %>
+
+            <div class="empty-state">
+                <h3>No hay servicios registrados</h3>
+                <p>Los servicios que agregues aparecerán aquí.</p>
+            </div>
+
+        <% } else { %>
+
+            <div class="services-list">
+                <% servicios.forEach(function(s) { %>
+
+                    <article class="service-card">
+
+                        <div class="service-card-header">
+                            <div>
+                                <span class="module-eyebrow">SERVICIO #<%= s.id_servicio %></span>
+                                <h3><%= s.nombre %></h3>
+                            </div>
+
+                            <span class="user-status">
+                                <%= s.activo ? 'Activo' : 'Inactivo' %>
+                            </span>
+                        </div>
+
+                        <form method="POST"
+                              action="/admin/servicios/actualizar/<%= s.id_servicio %>">
+
+                            <div class="service-form">
+                                <div>
+                                    <label>Nombre del servicio</label>
+                                    <input type="text" name="nombre"
+                                           value="<%= s.nombre %>"
+                                           maxlength="80" required>
+                                </div>
+
+                                <div>
+                                    <label>Descripción</label>
+                                    <textarea name="descripcion" rows="3"><%= s.descripcion || '' %></textarea>
+                                </div>
+                            </div>
+
+                            <div class="specialist-card-actions">
+                                <button type="submit"
+                                        class="ui-button ui-button-primary">
+                                    Guardar cambios
+                                </button>
+                            </div>
+                        </form>
+
+                        <form method="POST"
+                              action="/admin/servicios/estado/<%= s.id_servicio %>">
+                            <button type="submit"
+                                    class="ui-button ui-button-secondary">
+                                <%= s.activo ? 'Desactivar servicio' : 'Activar servicio' %>
+                            </button>
+                        </form>
+
+                    </article>
+
+                <% }); %>
+            </div>
+
+        <% } %>
+    </section>
+
+    <footer class="module-footer">
+        SICAE · Sistema de Gestión de Citas y Atención Estudiantil
+    </footer>
+
+</main>
+</body>
+</html>

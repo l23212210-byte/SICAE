@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="admin-page">
+
+    <main class="admin-container">
+
+        <header class="admin-topbar">
+            <div class="admin-brand">
+                <div class="brand-icon">S</div>
+                <div>
+                    <h1>SICAE</h1>
+                    <span>Gestión de atención estudiantil</span>
+                </div>
+            </div>
+
+            <a href="/auth/logout" class="logout-link">
+                <span>↪</span> Cerrar sesión
+            </a>
+        </header>
+
+        <section class="admin-hero">
+            <div class="hero-content">
+                <span class="hero-label">PANEL DE CONTROL</span>
+                <h2>¡Bienvenido(a), <%= usuario.nombre %>!</h2>
+                <p>
+                    Administra los recursos, usuarios y servicios de SICAE
+                    desde un solo lugar.
+                </p>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="hero-circle">S</div>
+            </div>
+        </section>
+
+        <section class="admin-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">ADMINISTRACIÓN</span>
+                    <h2>Herramientas del sistema</h2>
+                    <p>Selecciona el apartado que deseas administrar.</p>
+                </div>
+                <span class="admin-status">
+                    <span class="status-dot"></span>
+                    Sistema activo
+                </span>
+            </div>
+
+            <div class="admin-grid">
+
+                <article class="admin-card card-users">
+                    <div class="admin-card-top">
+                        <div class="admin-icon">♙</div>
+                        <span class="card-number">01</span>
+                    </div>
+                    <h3>Usuarios</h3>
+                    <p>
+                        Consulta, registra, busca y administra las cuentas
+                        de los estudiantes.
+                    </p>
+                    <a href="/admin/usuarios" class="admin-card-link">
+                        Gestionar usuarios <span>→</span>
+                    </a>
+                </article>
+
+                <article class="admin-card card-specialists">
+                    <div class="admin-card-top">
+                        <div class="admin-icon">✚</div>
+                        <span class="card-number">02</span>
+                    </div>
+                    <h3>Especialistas</h3>
+                    <p>
+                        Administra las cuentas y especialidades del personal
+                        de Psicología y Enfermería.
+                    </p>
+                    <a href="/admin/especialistas" class="admin-card-link">
+                        Gestionar especialistas <span>→</span>
+                    </a>
+                </article>
+
+                <article class="admin-card card-services">
+                    <div class="admin-card-top">
+                        <div class="admin-icon">◇</div>
+                        <span class="card-number">03</span>
+                    </div>
+                    <h3>Servicios</h3>
+                    <p>
+                        Configura y administra los servicios disponibles
+                        para la atención estudiantil.
+                    </p>
+                    <a href="/admin/servicios" class="admin-card-link">
+                        Gestionar servicios <span>→</span>
+                    </a>
+                </article>
+
+                <article class="admin-card card-reports">
+                    <div class="admin-card-top">
+                        <div class="admin-icon">▥</div>
+                        <span class="card-number">04</span>
+                    </div>
+                    <h3>Reportes y estadísticas</h3>
+                    <p>
+                        Consulta información y estadísticas sobre citas,
+                        atenciones, estudiantes y justificantes.
+                    </p>
+                    <a href="/admin/reportes" class="admin-card-link">
+                        Consultar reportes <span>→</span>
+                    </a>
+                </article>
+
+                <article class="admin-card card-files">
+                    <div class="admin-card-top">
+                        <div class="admin-icon">▤</div>
+                        <span class="card-number">05</span>
+                    </div>
+                    <span class="files-label">DOCUMENTACIÓN</span>
+                    <h3>Gestión de archivos</h3>
+                    <p>
+                        Organiza, consulta y administra los documentos
+                        almacenados en el sistema.
+                    </p>
+                    <a href="/admin/archivos" class="admin-card-link">
+                        Abrir gestor de archivos <span>→</span>
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <footer class="admin-footer">
+            <span>SICAE · Sistema de Gestión de Citas y Atención Estudiantil</span>
+            <span>Panel administrativo</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>

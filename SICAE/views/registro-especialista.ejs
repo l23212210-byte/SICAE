@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de especialista | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="auth-page">
+    <main class="auth-modern-container auth-register-container">
+        <section class="auth-modern-card">
+            <div class="auth-brand">
+                <div class="auth-brand-icon">S</div>
+                <h1>SICAE</h1>
+                <p>Sistema de Gestión de Citas y Atención Estudiantil</p>
+            </div>
+
+            <div class="auth-heading">
+                <span class="module-eyebrow">PERSONAL DE ATENCIÓN</span>
+                <h2>Registro de especialista</h2>
+                <p>Crea tu cuenta de Psicología o Enfermería con el código proporcionado a tu área.</p>
+            </div>
+
+            <% if (error) { %>
+                <div class="module-alert auth-error"><%= error %></div>
+            <% } %>
+
+            <form action="/auth/registro-especialista" method="POST" class="auth-modern-form">
+                <div class="auth-field">
+                    <label for="nombre">Nombre(s)</label>
+                    <input type="text" id="nombre" name="nombre" autocomplete="given-name" required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="apellidos">Apellidos</label>
+                    <input type="text" id="apellidos" name="apellidos" autocomplete="family-name" required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo" name="correo" autocomplete="email" required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="telefono">Teléfono (opcional)</label>
+                    <input type="tel" id="telefono" name="telefono" maxlength="20">
+                </div>
+
+                <div class="auth-field">
+                    <label for="especialidad">Área de atención</label>
+                    <select id="especialidad" name="especialidad" required>
+                        <option value="">Selecciona tu área</option>
+                        <option value="psicologia">Psicología</option>
+                        <option value="enfermeria">Enfermería</option>
+                    </select>
+                </div>
+
+                <div class="auth-field">
+                    <label for="codigo">Código de registro de tu área</label>
+                    <input type="password" id="codigo" name="codigo" autocomplete="off" required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="password">Crear contraseña</label>
+                    <input type="password" id="password" name="password"
+                           minlength="8" autocomplete="new-password" required>
+                    <small class="auth-field-help">Mínimo 8 caracteres.</small>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Crear cuenta de especialista <span>→</span>
+                </button>
+            </form>
+
+            <div class="auth-register">
+                <p>¿Ya tienes una cuenta?</p>
+                <a href="/auth/login">Iniciar sesión</a>
+            </div>
+
+            <footer class="auth-footer">
+                Tecnológico Nacional de México · Campus Tijuana
+            </footer>
+        </section>
+    </main>
+</body>
+</html>

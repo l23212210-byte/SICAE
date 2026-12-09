@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del estudiante | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="module-page">
+
+    <main class="module-container">
+
+        <header class="module-topbar">
+            <div class="module-brand">
+                <div class="module-brand-icon">S</div>
+                <div>
+                    <h1>SICAE</h1>
+                    <span>Atención estudiantil</span>
+                </div>
+            </div>
+
+            <a href="/auth/logout" class="module-logout">
+                Cerrar sesión
+            </a>
+        </header>
+
+        <section class="module-hero specialist-welcome">
+            <span class="module-eyebrow">PANEL DEL ESTUDIANTE</span>
+            <h2>¡Bienvenido(a), <%= usuario.nombre %>!</h2>
+            <p>
+                Desde aquí puedes consultar los servicios de atención,
+                solicitar citas y revisar tu historial.
+            </p>
+        </section>
+
+        <section class="student-dashboard-section">
+            <div class="module-panel-heading">
+                <div>
+                    <h2>Mis servicios</h2>
+                    <p>Selecciona la opción que deseas consultar.</p>
+                </div>
+            </div>
+
+            <div class="specialist-dashboard-grid">
+
+                <article class="specialist-dashboard-card">
+                    <div class="specialist-card-icon">P</div>
+                    <span class="specialist-card-tag">SERVICIO DE ATENCIÓN</span>
+                    <h3>Psicología</h3>
+                    <p>
+                        Consulta los horarios disponibles y solicita
+                        una cita con el especialista.
+                    </p>
+                    <a href="/citas/psicologia" class="specialist-card-link">
+                        Consultar horarios y citas
+                        <span>→</span>
+                    </a>
+                </article>
+
+                <article class="specialist-dashboard-card">
+                    <div class="specialist-card-icon">✚</div>
+                    <span class="specialist-card-tag">SERVICIO DE ATENCIÓN</span>
+                    <h3>Enfermería</h3>
+                    <p>
+                        Consulta las fechas y horarios en los que estará disponible
+                        el servicio de Enfermería.
+                    </p>
+                    <a href="/disponibilidad/enfermeria" class="specialist-card-link">
+                        Consultar disponibilidad
+                        <span>→</span>
+                    </a>
+                </article>
+
+                <article class="specialist-dashboard-card">
+                    <div class="specialist-card-icon">H</div>
+                    <span class="specialist-card-tag">CONSULTAS PERSONALES</span>
+                    <h3>Mis atenciones y justificantes</h3>
+                    <p>
+                        Consulta tu historial de atención, solicita
+                        justificantes y revisa su estado.
+                    </p>
+                    <a href="/mis-justificantes" class="specialist-card-link">
+                        Consultar mi historial
+                        <span>→</span>
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <footer class="module-footer">
+            SICAE · Sistema de Gestión de Citas y Atención Estudiantil
+        </footer>
+
+    </main>
+
+</body>
+</html>

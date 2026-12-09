@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justificante | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #f3f5fb;
+            font-family: Arial, sans-serif;
+            color: #303b5b;
+        }
+
+        .certificate {
+            max-width: 800px;
+            margin: 25px auto;
+            padding: 55px;
+            background: white;
+            border: 1px solid #e1e5f0;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(40, 55, 95, .08);
+        }
+
+        .certificate-header {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 3px solid #657bc5;
+        }
+
+        .certificate-header h1 {
+            margin: 0;
+            color: #405aab;
+            letter-spacing: 2px;
+        }
+
+        .certificate-header p {
+            color: #747e98;
+            margin-bottom: 0;
+        }
+
+        .certificate-title {
+            margin: 35px 0;
+            text-align: center;
+            color: #344b91;
+            font-size: 25px;
+            text-transform: uppercase;
+        }
+
+        .certificate-body {
+            font-size: 16px;
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+        .certificate-data {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f6f7fc;
+            border-left: 4px solid #8a79cf;
+            border-radius: 6px;
+        }
+
+        .certificate-data p {
+            margin: 8px 0;
+        }
+
+        .certificate-footer {
+            margin-top: 65px;
+            text-align: center;
+        }
+
+        .signature {
+            width: 260px;
+            margin: 0 auto;
+            padding-top: 12px;
+            border-top: 1px solid #667085;
+            color: #59647e;
+        }
+
+        .certificate-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px auto;
+        }
+
+        .certificate-actions button,
+        .certificate-actions a {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #526fc5;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .certificate-actions a {
+            background: #777f96;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .certificate {
+                max-width: none;
+                margin: 0;
+                padding: 35px;
+                border: none;
+                box-shadow: none;
+            }
+
+            .certificate-actions {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .certificate {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="certificate-actions">
+        <button onclick="window.print()">Imprimir / Guardar PDF</button>
+        <a href="/mis-justificantes">Regresar</a>
+    </div>
+
+    <main class="certificate">
+
+        <header class="certificate-header">
+            <h1>SICAE</h1>
+            <p>
+                Tecnológico Nacional de México<br>
+                Campus Tijuana
+            </p>
+        </header>
+
+        <h2 class="certificate-title">Justificante de atención</h2>
+
+        <section class="certificate-body">
+
+            <p>
+                Por medio del presente documento se hace constar que
+                <strong>
+                    <%= justificante.nombre %>
+                    <%= justificante.apellidos %>
+                </strong>,
+                con número de control
+                <strong><%= justificante.numero_control %></strong>,
+                recibió atención en el servicio de
+                <strong><%= justificante.servicio %></strong>.
+            </p>
+
+            <div class="certificate-data">
+
+                <p>
+                    <strong>Folio:</strong>
+                    SICAE-<%= justificante.id_justificante %>
+                </p>
+
+                <p>
+                    <strong>Fecha de atención:</strong>
+                    <%= new Date(justificante.fecha_atencion).toLocaleDateString('es-MX', {
+                        timeZone: 'America/Tijuana',
+                        day: '2-digit',
+                        month: 'long',
+                        year: 'numeric'
+                    }) %>
+                </p>
+
+                <p>
+                    <strong>Servicio:</strong>
+                    <%= justificante.servicio %>
+                </p>
+
+                <p>
+                    <strong>Estado:</strong>
+                    AUTORIZADO
+                </p>
+
+                <p>
+                    <strong>Fecha de autorización:</strong>
+                    <%= justificante.fecha_respuesta
+                        ? new Date(justificante.fecha_respuesta).toLocaleDateString('es-MX', {
+                            timeZone: 'America/Tijuana',
+                            day: '2-digit',
+                            month: 'long',
+                            year: 'numeric'
+                        })
+                        : 'No disponible' %>
+                </p>
+
+            </div>
+
+            <p>
+                Se expide el presente documento para los fines escolares
+                que al interesado convengan.
+            </p>
+
+        </section>
+
+        <footer class="certificate-footer">
+            <div class="signature">
+                <strong>Área de atención estudiantil</strong>
+                <p>SICAE</p>
+            </div>
+        </footer>
+
+    </main>
+
+</body>
+</html>

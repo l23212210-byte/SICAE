@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes y estadísticas | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="module-page">
+
+<main class="module-container">
+
+    <header class="module-topbar">
+        <div class="module-brand">
+            <span class="module-brand-icon">S</span>
+            <div>
+                <strong>SICAE</strong>
+                <small>Administración</small>
+            </div>
+        </div>
+        <a href="/admin" class="module-back">Volver al panel</a>
+    </header>
+
+    <section class="module-hero">
+        <span class="module-eyebrow">INFORMACIÓN DEL SISTEMA</span>
+        <h1>Reportes y estadísticas</h1>
+        <p>Consulta la actividad general y los registros de SICAE.</p>
+    </section>
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">DOCUMENTACIÓN</span>
+                <h2>Exportar información</h2>
+                <p>Descarga los reportes del sistema en el formato que necesites.</p>
+            </div>
+        </div>
+
+        <div class="report-actions">
+            <a href="/admin/reportes/exportar/excel"
+               class="ui-button ui-button-primary">
+                Exportar a Excel
+            </a>
+
+            <a href="/admin/reportes/exportar/pdf"
+               class="ui-button ui-button-secondary">
+                Exportar a PDF
+            </a>
+
+            <a href="/admin/archivos"
+               class="ui-button ui-button-secondary">
+                Administrar archivos
+            </a>
+        </div>
+    </section>
+
+    <% if (mensaje) { %>
+        <div class="module-alert success-message"><%= mensaje %></div>
+    <% } %>
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">RESUMEN GENERAL</span>
+                <h2>Indicadores del sistema</h2>
+                <p>Totales registrados actualmente en SICAE.</p>
+            </div>
+        </div>
+
+        <div class="report-stats-grid">
+
+            <article class="report-stat-card">
+                <span>Estudiantes</span>
+                <strong><%= resumen.estudiantes %></strong>
+                <small>Total registrados</small>
+            </article>
+
+            <article class="report-stat-card">
+                <span>Especialistas</span>
+                <strong><%= resumen.especialistas %></strong>
+                <small>Total registrados</small>
+            </article>
+
+            <article class="report-stat-card">
+                <span>Usuarios activos</span>
+                <strong><%= resumen.usuarios_activos %></strong>
+                <small>Cuentas activas</small>
+            </article>
+
+            <article class="report-stat-card">
+                <span>Citas</span>
+                <strong><%= resumen.total_citas %></strong>
+                <small>Total registradas</small>
+            </article>
+
+            <article class="report-stat-card">
+                <span>Atenciones</span>
+                <strong><%= resumen.total_atenciones %></strong>
+                <small>Total registradas</small>
+            </article>
+
+            <article class="report-stat-card report-stat-highlight">
+                <span>Justificantes pendientes</span>
+                <strong><%= resumen.justificantes_pendientes %></strong>
+                <small>Solicitudes por revisar</small>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">CITAS</span>
+                <h2>Citas por estado</h2>
+                <p>Distribución de las citas según su estado actual.</p>
+            </div>
+        </div>
+
+        <% if (citasEstado.length === 0) { %>
+            <div class="empty-state">
+                <p>No hay citas registradas.</p>
+            </div>
+        <% } else { %>
+            <div class="table-responsive">
+                <table class="modern-users-table">
+                    <thead>
+                        <tr>
+                            <th>Estado</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% citasEstado.forEach(function(c) { %>
+                            <tr>
+                                <td><%= c.estado %></td>
+                                <td><strong><%= c.total %></strong></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </section>
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">SERVICIOS</span>
+                <h2>Atenciones por servicio</h2>
+                <p>Actividad registrada en cada servicio.</p>
+            </div>
+        </div>
+
+        <% if (atencionesServicio.length === 0) { %>
+            <div class="empty-state">
+                <p>No hay servicios registrados.</p>
+            </div>
+        <% } else { %>
+            <div class="table-responsive">
+                <table class="modern-users-table">
+                    <thead>
+                        <tr>
+                            <th>Servicio</th>
+                            <th>Total de atenciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% atencionesServicio.forEach(function(a) { %>
+                            <tr>
+                                <td><%= a.servicio %></td>
+                                <td><strong><%= a.total %></strong></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </section>
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">PERSONAL</span>
+                <h2>Atenciones por especialista</h2>
+                <p>Consulta la cantidad de atenciones realizadas por cada especialista.</p>
+            </div>
+        </div>
+
+        <% if (atencionesEspecialista.length === 0) { %>
+            <div class="empty-state">
+                <p>No hay especialistas registrados.</p>
+            </div>
+        <% } else { %>
+            <div class="table-responsive">
+                <table class="modern-users-table">
+                    <thead>
+                        <tr>
+                            <th>Especialista</th>
+                            <th>Especialidad</th>
+                            <th>Total de atenciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% atencionesEspecialista.forEach(function(a) { %>
+                            <tr>
+                                <td><%= a.especialista %></td>
+                                <td><%= a.especialidad %></td>
+                                <td><strong><%= a.total %></strong></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </section>
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">SOLICITUDES</span>
+                <h2>Justificantes por estado</h2>
+                <p>Resumen de las solicitudes de justificantes.</p>
+            </div>
+        </div>
+
+        <% if (justificantesEstado.length === 0) { %>
+            <div class="empty-state">
+                <p>No hay solicitudes de justificantes.</p>
+            </div>
+        <% } else { %>
+            <div class="table-responsive">
+                <table class="modern-users-table">
+                    <thead>
+                        <tr>
+                            <th>Estado</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% justificantesEstado.forEach(function(j) { %>
+                            <tr>
+                                <td><%= j.estado %></td>
+                                <td><strong><%= j.total %></strong></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </section>
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">ACTIVIDAD MENSUAL</span>
+                <h2>Atenciones por mes</h2>
+                <p>Consulta cómo se distribuyen las atenciones durante los meses.</p>
+            </div>
+        </div>
+
+        <% if (atencionesMes.length === 0) { %>
+            <div class="empty-state">
+                <p>No hay atenciones registradas.</p>
+            </div>
+        <% } else { %>
+            <div class="table-responsive">
+                <table class="modern-users-table">
+                    <thead>
+                        <tr>
+                            <th>Mes</th>
+                            <th>Total de atenciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% atencionesMes.forEach(function(a) { %>
+                            <tr>
+                                <td><%= a.mes %></td>
+                                <td><strong><%= a.total %></strong></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </section>
+
+    <footer class="module-footer">
+        SICAE · Sistema de Gestión de Citas y Atención Estudiantil
+    </footer>
+
+</main>
+</body>
+</html>

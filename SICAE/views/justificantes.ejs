@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitudes de justificantes | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="module-page">
+        <div class="module-container">
+
+            <header class="module-topbar">
+                <div class="module-brand">
+                    <div class="module-brand-icon">S</div>
+                    <span>SICAE</span>
+                </div>
+                <a href="/especialista" class="module-back">← Volver al panel</a>
+            </header>
+
+            <section class="module-hero">
+                <span class="module-eyebrow">GESTIÓN DE SOLICITUDES</span>
+                <h1>Solicitudes de justificantes</h1>
+                <p>Revisa las solicitudes de tus estudiantes y autoriza o rechaza cada una.</p>
+            </section>
+
+            <% if (mensaje) { %>
+                <div class="module-alert success-message"><%= mensaje %></div>
+            <% } %>
+
+            <% if (error) { %>
+                <div class="module-alert error"><%= error %></div>
+            <% } %>
+
+            <section class="module-panel">
+                <div class="module-panel-heading">
+                    <div>
+                        <span class="module-eyebrow">CONTROL DE JUSTIFICANTES</span>
+                        <h2>Solicitudes recibidas</h2>
+                        <p>Consulta el estado y responde las solicitudes pendientes.</p>
+                    </div>
+                    <span class="appointment-counter"><%= justificantes.length %> solicitudes</span>
+                </div>
+
+                <% if (justificantes.length === 0) { %>
+                    <div class="empty-state">
+                        <span class="empty-state-icon">📄</span>
+                        <h3>No hay solicitudes</h3>
+                        <p>No tienes solicitudes de justificantes por revisar.</p>
+                    </div>
+                <% } else { %>
+
+                    <div class="appointment-list">
+                        <% justificantes.forEach(j => { %>
+                            <article class="appointment-card">
+                                <div class="appointment-card-header">
+                                    <div>
+                                        <span class="appointment-student-label">ESTUDIANTE</span>
+                                        <h3><%= j.nombre %> <%= j.apellidos %></h3>
+                                        <p class="appointment-control">
+                                            Control: <%= j.numero_control || 'No registrado' %>
+                                        </p>
+                                    </div>
+
+                                    <% if (j.estado === 'pendiente') { %>
+                                        <span class="appointment-status status-pendiente">Pendiente</span>
+                                    <% } else if (j.estado === 'autorizado') { %>
+                                        <span class="appointment-status status-completada">Autorizado</span>
+                                    <% } else { %>
+                                        <span class="appointment-status status-rechazado">Rechazado</span>
+                                    <% } %>
+                                </div>
+
+                                <div class="appointment-details">
+                                    <div>
+                                        <span>Servicio</span>
+                                        <strong><%= j.servicio %></strong>
+                                    </div>
+                                    <div>
+                                        <span>Fecha de atención</span>
+                                        <strong>
+                                            <%= new Date(j.fecha_atencion).toLocaleString('es-MX', {
+                                                timeZone: 'America/Tijuana',
+                                                dateStyle: 'short',
+                                                timeStyle: 'short'
+                                            }) %>
+                                        </strong>
+                                    </div>
+                                </div>
+
+                                <div class="appointment-actions">
+                                    <% if (j.estado === 'pendiente') { %>
+                                        <form
+                                            method="POST"
+                                            action="/justificantes/estado/<%= j.id_justificante %>"
+                                            class="justification-actions"
+                                        >
+                                            <button
+                                                type="submit"
+                                                name="estado"
+                                                value="autorizado"
+                                                class="ui-button ui-button-primary"
+                                                onclick="return confirm('¿Deseas autorizar este justificante?');"
+                                            >
+                                                Autorizar
+                                            </button>
+
+                                            <button
+                                                type="submit"
+                                                name="estado"
+                                                value="rechazado"
+                                                class="ui-button ui-button-secondary"
+                                                onclick="return confirm('¿Deseas rechazar este justificante?');"
+                                            >
+                                                Rechazar
+                                            </button>
+                                        </form>
+                                    <% } else { %>
+                                        <span class="appointment-no-action">✓ Solicitud respondida</span>
+                                    <% } %>
+                                </div>
+                            </article>
+                        <% }); %>
+                    </div>
+
+                <% } %>
+            </section>
+
+            <footer class="module-footer">
+                SICAE · Sistema de Gestión de Citas y Atención Estudiantil
+            </footer>
+        </div>
+    </main>
+</body>
+</html>

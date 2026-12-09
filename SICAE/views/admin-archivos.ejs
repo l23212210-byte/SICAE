@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archivos | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="module-page">
+
+<main class="module-container">
+
+    <header class="module-topbar">
+        <div class="module-brand">
+            <span class="module-brand-icon">S</span>
+            <div>
+                <strong>SICAE</strong>
+                <small>Administración</small>
+            </div>
+        </div>
+        <a href="/admin" class="module-back">Volver al panel</a>
+    </header>
+
+    <section class="module-hero">
+        <span class="module-eyebrow">GESTIÓN DOCUMENTAL</span>
+        <h1>Administración de archivos</h1>
+        <p>Sube, consulta, descarga y administra documentos del sistema.</p>
+    </section>
+
+    <% if (mensaje) { %>
+        <div class="module-alert success-message"><%= mensaje %></div>
+    <% } %>
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">NUEVO DOCUMENTO</span>
+                <h2>Subir un archivo</h2>
+                <p>Selecciona un documento para incorporarlo al sistema.</p>
+            </div>
+        </div>
+
+        <form action="/admin/archivos/subir"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <div class="file-upload-area">
+                <label for="archivo">Seleccionar documento</label>
+                <input type="file"
+                       id="archivo"
+                       name="archivo"
+                       accept=".pdf,.xlsx,.xls"
+                       required>
+
+                <p>Formatos permitidos: PDF y Excel.</p>
+                <p>Tamaño máximo: 10 MB.</p>
+            </div>
+
+            <div class="user-actions">
+                <button type="submit" class="ui-button ui-button-primary">
+                    Subir archivo
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">DOCUMENTOS DISPONIBLES</span>
+                <h2>Archivos registrados</h2>
+                <p>Consulta y administra los documentos almacenados.</p>
+            </div>
+
+            <span class="role-badge">
+                <%= archivos.length %> archivos
+            </span>
+        </div>
+
+        <% if (archivos.length === 0) { %>
+
+            <div class="empty-state">
+                <h3>No hay archivos registrados</h3>
+                <p>Los documentos que subas aparecerán aquí.</p>
+            </div>
+
+        <% } else { %>
+
+            <div class="table-responsive">
+                <table class="modern-users-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Tipo</th>
+                            <th>Fecha de subida</th>
+                            <th>Usuario</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% archivos.forEach(function(archivo) { %>
+                            <tr>
+                                <td>
+                                    <strong><%= archivo.nombre %></strong>
+                                </td>
+
+                                <td>
+                                    <span class="role-badge">
+                                        <%= archivo.tipo %>
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <%= new Date(archivo.fecha_subida).toLocaleString('es-MX') %>
+                                </td>
+
+                                <td><%= archivo.usuario %></td>
+
+                                <td>
+                                    <div class="file-actions">
+                                        <a class="ui-button ui-button-primary"
+                                           href="/admin/archivos/descargar/<%= archivo.id_archivo %>">
+                                            Descargar
+                                        </a>
+
+                                        <form action="/admin/archivos/eliminar/<%= archivo.id_archivo %>"
+                                              method="POST"
+                                              onsubmit="return confirm('¿Eliminar este archivo?');">
+
+                                            <button type="submit"
+                                                    class="ui-button ui-button-secondary">
+                                                Eliminar
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+
+        <% } %>
+    </section>
+
+    <footer class="module-footer">
+        SICAE · Sistema de Gestión de Citas y Atención Estudiantil
+    </footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atenciones de Psicología | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="module-page">
+        <div class="module-container">
+
+            <header class="module-topbar">
+                <div class="module-brand">
+                    <div class="module-brand-icon">S</div>
+                    <span>SICAE</span>
+                </div>
+                <a href="/especialista" class="module-back">← Volver al panel</a>
+            </header>
+
+            <section class="module-hero">
+                <span class="module-eyebrow">GESTIÓN DE PSICOLOGÍA</span>
+                <h1>Registro de atenciones</h1>
+                <p>Registra la asistencia de los estudiantes que acudieron a sus citas aprobadas.</p>
+            </section>
+
+            <% if (mensaje) { %>
+                <div class="module-alert success-message"><%= mensaje %></div>
+            <% } %>
+
+            <% if (error) { %>
+                <div class="module-alert error"><%= error %></div>
+            <% } %>
+
+            <section class="module-panel">
+                <div class="module-panel-heading">
+                    <div>
+                        <span class="module-eyebrow">CONTROL DE ASISTENCIA</span>
+                        <h2>Citas de estudiantes</h2>
+                        <p>Consulta las citas y registra las asistencias pendientes.</p>
+                    </div>
+                    <span class="appointment-counter"><%= citas.length %> registros</span>
+                </div>
+
+                <% if (citas.length === 0) { %>
+                    <div class="empty-state">
+                        <span class="empty-state-icon">📅</span>
+                        <h3>No hay citas disponibles</h3>
+                        <p>No hay citas aprobadas o completadas para mostrar.</p>
+                    </div>
+                <% } else { %>
+
+                    <div class="appointment-list">
+                        <% citas.forEach(cita => { %>
+                            <article class="appointment-card">
+                                <div class="appointment-card-header">
+                                    <div>
+                                        <span class="appointment-student-label">ESTUDIANTE</span>
+                                        <h3><%= cita.nombre %> <%= cita.apellidos %></h3>
+                                        <p class="appointment-control">
+                                            Control: <%= cita.numero_control || 'No registrado' %>
+                                        </p>
+                                    </div>
+
+                                    <% if (cita.id_atencion) { %>
+                                        <span class="appointment-status status-completada">Atendida</span>
+                                    <% } else { %>
+                                        <span class="appointment-status status-aprobada">Aprobada</span>
+                                    <% } %>
+                                </div>
+
+                                <div class="appointment-details">
+                                    <div>
+                                        <span>Fecha y hora</span>
+                                        <strong>
+                                            <%= new Date(cita.fecha_hora).toLocaleString('es-MX', {
+                                                timeZone: 'America/Tijuana',
+                                                dateStyle: 'short',
+                                                timeStyle: 'short'
+                                            }) %>
+                                        </strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Servicio</span>
+                                        <strong><%= cita.servicio %></strong>
+                                    </div>
+                                </div>
+
+                                <div class="appointment-actions">
+                                    <% if (cita.estado === 'aprobada' && !cita.id_atencion) { %>
+                                        <form
+                                            action="/atenciones/psicologia/registrar/<%= cita.id_cita %>"
+                                            method="POST"
+                                            onsubmit="return confirm('¿Confirmas que el estudiante asistió a esta cita?');"
+                                        >
+                                            <button type="submit" class="ui-button ui-button-primary">
+                                                Registrar asistencia
+                                            </button>
+                                        </form>
+                                    <% } else { %>
+                                        <span class="appointment-no-action">✓ Registro completado</span>
+                                    <% } %>
+                                </div>
+                            </article>
+                        <% }); %>
+                    </div>
+
+                <% } %>
+            </section>
+
+            <footer class="module-footer">
+                SICAE · Sistema de Gestión de Citas y Atención Estudiantil
+            </footer>
+        </div>
+    </main>
+</body>
+</html>

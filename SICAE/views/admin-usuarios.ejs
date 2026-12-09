@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de usuarios | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="module-page">
+
+    <main class="module-container">
+
+        <header class="module-topbar">
+            <a href="/admin" class="module-brand">
+                <span class="module-brand-icon">S</span>
+                <span>SICAE</span>
+            </a>
+            <a href="/admin" class="module-back">← Volver al panel</a>
+        </header>
+
+        <section class="module-hero">
+            <div>
+                <span class="module-eyebrow">ADMINISTRACIÓN DEL SISTEMA</span>
+                <h2>Gestión de usuarios</h2>
+                <p>Consulta, actualiza y administra las cuentas registradas en SICAE.</p>
+            </div>
+            <div class="module-hero-icon">♙</div>
+        </section>
+
+        <% if (mensaje) { %>
+            <div class="module-alert module-alert-success">
+                <span>✓</span>
+                <p><%= mensaje %></p>
+            </div>
+        <% } %>
+
+        <% if (error) { %>
+            <div class="module-alert module-alert-error">
+                <span>!</span>
+                <p><%= error %></p>
+            </div>
+        <% } %>
+
+        <section class="module-panel search-panel">
+            <div class="module-panel-heading">
+                <div>
+                    <span class="module-eyebrow">FILTROS</span>
+                    <h3>Buscar usuarios</h3>
+                    <p>Encuentra una cuenta por sus datos.</p>
+                </div>
+                <span class="panel-heading-icon">⌕</span>
+            </div>
+
+            <form method="GET" action="/admin/usuarios" class="user-search-form">
+                <div class="search-input-wrap">
+                    <label for="buscar">Nombre, correo o número de control</label>
+                    <input
+                        type="text"
+                        id="buscar"
+                        name="buscar"
+                        placeholder="Escribe para buscar..."
+                        value="<%= busqueda %>"
+                    >
+                </div>
+                <button type="submit" class="ui-button ui-button-primary">
+                    Buscar usuarios
+                </button>
+                <a href="/admin/usuarios" class="ui-button ui-button-light">
+                    Limpiar
+                </a>
+            </form>
+        </section>
+
+        <section class="module-panel users-panel">
+            <div class="module-panel-heading users-heading">
+                <div>
+                    <span class="module-eyebrow">DIRECTORIO</span>
+                    <h3>Usuarios registrados</h3>
+                    <p>Modifica los datos o cambia el estado de una cuenta.</p>
+                </div>
+                <span class="users-count">
+                    <%= usuarios.length %>
+                    <small>registros</small>
+                </span>
+            </div>
+
+            <% if (usuarios.length === 0) { %>
+                <div class="empty-state">
+                    <div class="empty-state-icon">♙</div>
+                    <h3>No se encontraron usuarios</h3>
+                    <p>Prueba con otro nombre, correo o número de control.</p>
+                </div>
+            <% } else { %>
+
+                <div class="table-responsive">
+                    <table class="data-table modern-users-table">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Correo electrónico</th>
+                                <th>Rol</th>
+                                <th>Número de control</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <% usuarios.forEach(function(u) { %>
+                                <tr>
+                                    <td>
+                                        <form
+                                            id="editar-usuario-<%= u.id_usuario %>"
+                                            method="POST"
+                                            action="/admin/usuarios/actualizar/<%= u.id_usuario %>"
+                                        ></form>
+
+                                        <div class="user-edit-fields">
+                                            <input
+                                                form="editar-usuario-<%= u.id_usuario %>"
+                                                type="text"
+                                                name="nombre"
+                                                value="<%= u.nombre %>"
+                                                aria-label="Nombre"
+                                                placeholder="Nombre"
+                                                required
+                                            >
+                                            <input
+                                                form="editar-usuario-<%= u.id_usuario %>"
+                                                type="text"
+                                                name="apellidos"
+                                                value="<%= u.apellidos %>"
+                                                aria-label="Apellidos"
+                                                placeholder="Apellidos"
+                                                required
+                                            >
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <input
+                                            form="editar-usuario-<%= u.id_usuario %>"
+                                            class="table-input"
+                                            type="email"
+                                            name="correo"
+                                            value="<%= u.correo %>"
+                                            aria-label="Correo electrónico"
+                                            required
+                                        >
+                                    </td>
+
+                                    <td>
+                                        <span class="role-badge">
+                                            <%= u.rol %>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <input
+                                            form="editar-usuario-<%= u.id_usuario %>"
+                                            class="table-input"
+                                            type="text"
+                                            name="numero_control"
+                                            value="<%= u.numero_control || '' %>"
+                                            aria-label="Número de control"
+                                        >
+                                    </td>
+
+                                    <td>
+                                        <% if (u.activo) { %>
+                                            <span class="user-status status-enabled">
+                                                <span></span> Activo
+                                            </span>
+                                        <% } else { %>
+                                            <span class="user-status status-disabled">
+                                                <span></span> Inactivo
+                                            </span>
+                                        <% } %>
+                                    </td>
+
+                                    <td>
+                                        <div class="user-actions">
+                                            <button
+                                                form="editar-usuario-<%= u.id_usuario %>"
+                                                type="submit"
+                                                class="ui-button ui-button-primary ui-button-small"
+                                            >
+                                                Guardar
+                                            </button>
+
+                                            <form
+                                                method="POST"
+                                                action="/admin/usuarios/estado/<%= u.id_usuario %>"
+                                                onsubmit="return confirm('¿Deseas cambiar el estado de este usuario?');"
+                                            >
+                                                <button
+                                                    type="submit"
+                                                    class="ui-button <%= u.activo ? 'ui-button-danger' : 'ui-button-success' %> ui-button-small"
+                                                >
+                                                    <%= u.activo ? 'Desactivar' : 'Activar' %>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+
+            <% } %>
+        </section>
+
+        <footer class="module-footer">
+            SICAE · Administración de usuarios
+        </footer>
+
+    </main>
+
+</body>
+</html>

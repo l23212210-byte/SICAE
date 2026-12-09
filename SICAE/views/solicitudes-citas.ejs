@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitudes de citas | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="module-page">
+
+<main class="module-container">
+
+    <header class="module-topbar">
+        <div class="module-brand">
+            <span class="module-brand-icon">S</span>
+            <div>
+                <strong>SICAE</strong>
+                <small>Panel del especialista</small>
+            </div>
+        </div>
+        <a href="/especialista" class="module-back">Volver al panel</a>
+    </header>
+
+    <section class="module-hero">
+        <span class="module-eyebrow">GESTIÓN DE CITAS</span>
+        <h1>Solicitudes de citas</h1>
+        <p>Consulta las solicitudes de tus estudiantes y administra su estado.</p>
+    </section>
+
+    <% if (mensaje) { %>
+        <div class="module-alert success-message"><%= mensaje %></div>
+    <% } %>
+
+    <% if (error) { %>
+        <div class="module-alert error"><%= error %></div>
+    <% } %>
+
+    <section class="module-panel">
+
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">BANDEJA DE SOLICITUDES</span>
+                <h2>Solicitudes registradas</h2>
+                <p>Revisa la información y responde las solicitudes pendientes.</p>
+            </div>
+
+            <span class="role-badge">
+                <%= citas.length %> solicitudes
+            </span>
+        </div>
+
+        <% if (citas.length === 0) { %>
+
+            <div class="empty-state">
+                <h3>No tienes solicitudes registradas</h3>
+                <p>Cuando los estudiantes soliciten una cita, aparecerá aquí.</p>
+            </div>
+
+        <% } else { %>
+
+            <% const estados = {
+                pendiente: 'Pendiente',
+                aprobada: 'Aprobada',
+                rechazada: 'Rechazada',
+                cancelada: 'Cancelada',
+                completada: 'Completada'
+            }; %>
+
+            <div class="appointment-list">
+
+                <% citas.forEach(cita => { %>
+
+                    <article class="appointment-card">
+
+                        <div class="appointment-card-header">
+                            <div>
+                                <span class="module-eyebrow">SOLICITUD #<%= cita.id_cita %></span>
+                                <h3><%= cita.nombre %> <%= cita.apellidos %></h3>
+                                <p>Control: <%= cita.numero_control || 'No registrado' %></p>
+                            </div>
+
+                            <span class="appointment-status status-<%= cita.estado %>">
+                                <%= estados[cita.estado] || cita.estado %>
+                            </span>
+                        </div>
+
+                        <div class="appointment-details">
+                            <div>
+                                <small>Servicio</small>
+                                <strong><%= cita.servicio %></strong>
+                            </div>
+
+                            <div>
+                                <small>Fecha y hora</small>
+                                <strong>
+                                    <%= new Date(cita.fecha_hora).toLocaleString('es-MX', {
+                                        timeZone: 'America/Tijuana',
+                                        dateStyle: 'short',
+                                        timeStyle: 'short'
+                                    }) %>
+                                </strong>
+                            </div>
+                        </div>
+
+                        <% if (cita.estado === 'pendiente') { %>
+
+                            <form method="POST"
+                                  action="/citas/estado/<%= cita.id_cita %>"
+                                  class="appointment-actions">
+
+                                <button type="submit"
+                                        name="estado"
+                                        value="aprobada"
+                                        class="ui-button ui-button-primary">
+                                    Aprobar solicitud
+                                </button>
+
+                                <button type="submit"
+                                        name="estado"
+                                        value="rechazada"
+                                        class="ui-button ui-button-secondary">
+                                    Rechazar solicitud
+                                </button>
+
+                            </form>
+
+                        <% } else { %>
+
+                            <p class="appointment-no-action">
+                                Esta solicitud ya fue atendida.
+                            </p>
+
+                        <% } %>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+    <footer class="module-footer">
+        SICAE · Sistema de Gestión de Citas y Atención Estudiantil
+    </footer>
+
+</main>
+</body>
+</html>

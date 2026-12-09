@@ -1,0 +1,27 @@
+CONFIGURACIÓN DE LOS CAMBIOS DE SICAE
+
+1. Conserva tu archivo .env actual. No lo reemplaces ni lo compartas.
+
+2. Agrega al final de tu .env dos códigos privados, distintos y difíciles de adivinar:
+CODIGO_REGISTRO_PSICOLOGIA=ESCRIBE_AQUI_UN_CODIGO_PRIVADO
+CODIGO_REGISTRO_ENFERMERIA=ESCRIBE_AQUI_OTRO_CODIGO_PRIVADO
+
+El personal de cada área necesitará el código correspondiente para crear su cuenta.
+No uses literalmente los textos de ejemplo: reemplázalos por códigos privados.
+
+3. En MySQL Workbench, abre y ejecuta:
+database/cambios_disponibilidad.sql
+Asegúrate de tener seleccionada la base de datos sicae.
+
+4. Copia los archivos de esta carpeta sobre tu proyecto SICAE. No borres tu .env.
+5. Reinicia el servidor con npm.cmd run dev.
+
+CAMBIOS INCLUIDOS
+- Registro independiente de especialistas con contraseña protegida mediante bcrypt.
+- Código privado separado para Psicología y Enfermería.
+- El estudiante puede consultar las fechas de atención de Enfermería para los próximos 90 días.
+- La especialista puede registrar una ausencia o un horario especial para una fecha concreta.
+- Al eliminar el cambio de una fecha, se recupera el horario semanal habitual.
+
+NOTA SOBRE CRUCES DE HORARIOS
+En la versión del archivo routes/horarios.js incluida en tu ZIP, la validación de cruces ya consulta por id_especialista. Por eso, los horarios de dos cuentas de especialista distintas pueden coincidir. Si sigue apareciendo el mensaje, revisa que cada área tenga su propio registro en la tabla especialistas y que el servidor esté ejecutando esta versión del archivo.

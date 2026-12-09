@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especialistas | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="module-page">
+
+<main class="module-container">
+
+    <header class="module-topbar">
+        <div class="module-brand">
+            <span class="module-brand-icon">S</span>
+            <div>
+                <strong>SICAE</strong>
+                <small>Administración</small>
+            </div>
+        </div>
+        <a href="/admin" class="module-back">Volver al panel</a>
+    </header>
+
+    <section class="module-hero">
+        <span class="module-eyebrow">ADMINISTRACIÓN DEL SISTEMA</span>
+        <h1>Gestión de especialistas</h1>
+        <p>Registra, consulta y administra al personal de Psicología y Enfermería.</p>
+    </section>
+
+    <% if (mensaje) { %>
+        <div class="module-alert success-message">
+            <%= mensaje %>
+        </div>
+    <% } %>
+
+    <% if (error) { %>
+        <div class="module-alert error">
+            <%= error %>
+        </div>
+    <% } %>
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">NUEVO REGISTRO</span>
+                <h2>Registrar especialista</h2>
+                <p>Completa los datos para crear una cuenta.</p>
+            </div>
+        </div>
+
+        <form method="POST" action="/admin/especialistas/crear">
+
+            <div class="user-edit-fields">
+                <div>
+                    <label>Nombre</label>
+                    <input type="text" name="nombre" required>
+                </div>
+
+                <div>
+                    <label>Apellidos</label>
+                    <input type="text" name="apellidos" required>
+                </div>
+
+                <div>
+                    <label>Correo electrónico</label>
+                    <input type="email" name="correo" required>
+                </div>
+
+                <div>
+                    <label>Contraseña inicial</label>
+                    <input type="password" name="password" minlength="8" required>
+                </div>
+
+                <div>
+                    <label>Especialidad</label>
+                    <select name="especialidad" required>
+                        <option value="">Selecciona una especialidad</option>
+                        <option value="psicologia">Psicología</option>
+                        <option value="enfermeria">Enfermería</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Teléfono</label>
+                    <input type="text" name="telefono">
+                </div>
+            </div>
+
+            <div class="user-actions">
+                <button type="submit" class="ui-button ui-button-primary">
+                    Registrar especialista
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <span class="module-eyebrow">PERSONAL REGISTRADO</span>
+                <h2>Especialistas</h2>
+                <p>Consulta y modifica la información de cada especialista.</p>
+            </div>
+
+            <span class="role-badge">
+                <%= especialistas.length %> registrados
+            </span>
+        </div>
+
+        <% if (especialistas.length === 0) { %>
+
+            <div class="empty-state">
+                <h3>No hay especialistas registrados</h3>
+                <p>Los nuevos registros aparecerán en esta sección.</p>
+            </div>
+
+        <% } else { %>
+
+            <div class="specialists-list">
+                <% especialistas.forEach(function(e) { %>
+
+                    <article class="specialist-card">
+
+                        <div class="specialist-card-header">
+                            <div>
+                                <h3><%= e.nombre %> <%= e.apellidos %></h3>
+                                <p><%= e.correo %></p>
+                            </div>
+
+                            <span class="user-status">
+                                <%= e.activo ? 'Activo' : 'Inactivo' %>
+                            </span>
+                        </div>
+
+                        <form method="POST"
+                              action="/admin/especialistas/actualizar/<%= e.id_especialista %>">
+
+                            <div class="user-edit-fields">
+                                <div>
+                                    <label>Nombre</label>
+                                    <input type="text" name="nombre"
+                                           value="<%= e.nombre %>" required>
+                                </div>
+
+                                <div>
+                                    <label>Apellidos</label>
+                                    <input type="text" name="apellidos"
+                                           value="<%= e.apellidos %>" required>
+                                </div>
+
+                                <div>
+                                    <label>Correo electrónico</label>
+                                    <input type="email" name="correo"
+                                           value="<%= e.correo %>" required>
+                                </div>
+
+                                <div>
+                                    <label>Especialidad</label>
+                                    <select name="especialidad" required>
+                                        <option value="psicologia"
+                                            <%= e.especialidad === 'psicologia' ? 'selected' : '' %>>
+                                            Psicología
+                                        </option>
+                                        <option value="enfermeria"
+                                            <%= e.especialidad === 'enfermeria' ? 'selected' : '' %>>
+                                            Enfermería
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label>Teléfono</label>
+                                    <input type="text" name="telefono"
+                                           value="<%= e.telefono || '' %>">
+                                </div>
+                            </div>
+
+                            <div class="specialist-card-actions">
+                                <button type="submit"
+                                        class="ui-button ui-button-primary">
+                                    Guardar cambios
+                                </button>
+                            </div>
+                        </form>
+
+                        <form method="POST"
+                              action="/admin/especialistas/estado/<%= e.id_especialista %>">
+
+                            <button type="submit"
+                                    class="ui-button ui-button-secondary">
+                                <%= e.activo ? 'Desactivar cuenta' : 'Activar cuenta' %>
+                            </button>
+                        </form>
+
+                    </article>
+
+                <% }); %>
+            </div>
+
+        <% } %>
+    </section>
+
+    <footer class="module-footer">
+        SICAE · Sistema de Gestión de Citas y Atención Estudiantil
+    </footer>
+
+</main>
+</body>
+</html>

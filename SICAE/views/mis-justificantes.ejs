@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis atenciones y justificantes | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="module-page">
+        <div class="module-container">
+
+            <header class="module-topbar">
+                <div class="module-brand">
+                    <div class="module-brand-icon">S</div>
+                    <span>SICAE</span>
+                </div>
+                <a href="/estudiante" class="module-back">← Volver al panel</a>
+            </header>
+
+            <section class="module-hero">
+                <span class="module-eyebrow">MI INFORMACIÓN</span>
+                <h1>Mis atenciones y justificantes</h1>
+                <p>Consulta tu historial de atención y revisa el estado de tus solicitudes de justificantes.</p>
+            </section>
+
+            <% if (mensaje) { %>
+                <div class="module-alert success-message"><%= mensaje %></div>
+            <% } %>
+
+            <% if (error) { %>
+                <div class="module-alert error"><%= error %></div>
+            <% } %>
+
+            <section class="module-panel">
+                <div class="module-panel-heading">
+                    <div>
+                        <span class="module-eyebrow">HISTORIAL PERSONAL</span>
+                        <h2>Mis atenciones</h2>
+                        <p>Revisa tus servicios recibidos y gestiona tus solicitudes.</p>
+                    </div>
+                    <span class="appointment-counter"><%= atenciones ? atenciones.length : 0 %> registros</span>
+                </div>
+
+                <% if (!atenciones || atenciones.length === 0) { %>
+                    <div class="empty-state">
+                        <span class="empty-state-icon">📋</span>
+                        <h3>Aún no tienes atenciones</h3>
+                        <p>Cuando recibas atención, aparecerá aquí tu historial.</p>
+                    </div>
+                <% } else { %>
+
+                    <div class="student-attention-list">
+                        <% atenciones.forEach(function(a) { %>
+                            <article class="student-attention-card">
+
+                                <div class="student-attention-header">
+                                    <div>
+                                        <span class="appointment-student-label">SERVICIO</span>
+                                        <h3><%= a.servicio %></h3>
+                                        <p class="appointment-control">
+                                            <%= a.tipo_atencion === 'programada' ? 'Cita programada' : 'Atención sin cita' %>
+                                        </p>
+                                    </div>
+
+                                    <% if (!a.id_justificante) { %>
+                                        <span class="appointment-status status-sin-solicitud">Sin solicitud</span>
+                                    <% } else if (a.estado === 'pendiente') { %>
+                                        <span class="appointment-status status-pendiente">Pendiente</span>
+                                    <% } else if (a.estado === 'autorizado') { %>
+                                        <span class="appointment-status status-completada">Autorizado</span>
+                                    <% } else if (a.estado === 'rechazado') { %>
+                                        <span class="appointment-status status-rechazado">Rechazado</span>
+                                    <% } %>
+                                </div>
+
+                                <div class="student-attention-details">
+                                    <div>
+                                        <span>Fecha de atención</span>
+                                        <strong>
+                                            <%= new Date(a.fecha_atencion).toLocaleString('es-MX', {
+                                                timeZone: 'America/Tijuana',
+                                                dateStyle: 'short',
+                                                timeStyle: 'short'
+                                            }) %>
+                                        </strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Fecha de respuesta</span>
+                                        <strong>
+                                            <% if (a.fecha_respuesta) { %>
+                                                <%= new Date(a.fecha_respuesta).toLocaleString('es-MX', {
+                                                    timeZone: 'America/Tijuana',
+                                                    dateStyle: 'short',
+                                                    timeStyle: 'short'
+                                                }) %>
+                                            <% } else { %>
+                                                Sin respuesta
+                                            <% } %>
+                                        </strong>
+                                    </div>
+                                </div>
+
+                                <div class="student-attention-actions">
+
+                                    <% if (!a.id_justificante) { %>
+
+                                        <form
+                                            method="POST"
+                                            action="/justificantes/solicitar"
+                                            onsubmit="return confirm('¿Deseas enviar la solicitud de justificante para esta atención?');"
+                                        >
+                                            <input
+                                                type="hidden"
+                                                name="id_atencion"
+                                                value="<%= a.id_atencion %>"
+                                            >
+
+                                            <button type="submit" class="ui-button ui-button-primary">
+                                                Solicitar justificante
+                                            </button>
+                                        </form>
+
+                                    <% } else if (a.estado === 'autorizado') { %>
+
+                                        <a
+                                            href="/justificantes/descargar/<%= a.id_justificante %>"
+                                            class="ui-button ui-button-primary"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            Ver y descargar justificante
+                                        </a>
+
+                                    <% } else if (a.estado === 'pendiente') { %>
+
+                                        <span class="appointment-no-action">
+                                            ✓ Solicitud registrada. En espera de respuesta.
+                                        </span>
+
+                                    <% } else if (a.estado === 'rechazado') { %>
+
+                                        <span class="appointment-no-action">
+                                            La solicitud fue rechazada.
+                                        </span>
+
+                                    <% } %>
+
+                                </div>
+
+                            </article>
+                        <% }); %>
+                    </div>
+
+                <% } %>
+            </section>
+
+            <footer class="module-footer">
+                SICAE · Sistema de Gestión de Citas y Atención Estudiantil
+            </footer>
+
+        </div>
+    </main>
+</body>
+</html>

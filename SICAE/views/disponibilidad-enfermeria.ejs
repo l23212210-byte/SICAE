@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disponibilidad de Enfermería | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="module-page">
+    <main class="module-container">
+        <header class="module-topbar">
+            <div class="module-brand">
+                <span class="module-brand-icon">S</span>
+                <div>
+                    <strong>SICAE</strong>
+                    <small>Atención estudiantil</small>
+                </div>
+            </div>
+            <a href="/estudiante" class="module-back">Volver al panel</a>
+        </header>
+
+        <section class="module-hero">
+            <span class="module-eyebrow">SERVICIO DE ENFERMERÍA</span>
+            <h1>Disponibilidad de Enfermería</h1>
+            <p>Consulta los próximos días y horarios de atención registrados por la enfermera.</p>
+        </section>
+
+        <section class="module-panel">
+            <div class="module-panel-heading">
+                <div>
+                    <h2>Próximas fechas de atención</h2>
+                    <p>Se muestran los próximos 90 días. Los cambios o ausencias programados por la enfermera se reflejan aquí.</p>
+                </div>
+            </div>
+
+            <% if (!fechas || fechas.length === 0) { %>
+                <div class="empty-state">
+                    <h3>No hay fechas de atención disponibles</h3>
+                    <p>Por el momento no se han registrado horarios futuros de Enfermería.</p>
+                </div>
+            <% } else { %>
+                <div class="schedule-list">
+                    <% fechas.forEach(dia => { %>
+                        <article class="schedule-card">
+                            <div class="schedule-card-header">
+                                <div>
+                                    <span class="module-eyebrow">FECHA DE ATENCIÓN</span>
+                                    <h3>
+                                        <%= new Date(dia.fecha + 'T12:00:00').toLocaleDateString('es-MX', {
+                                            weekday: 'long',
+                                            day: 'numeric',
+                                            month: 'long',
+                                            year: 'numeric'
+                                        }) %>
+                                    </h3>
+                                </div>
+                                <span class="role-badge"><%= dia.atenciones.length %> horario(s)</span>
+                            </div>
+
+                            <% dia.atenciones.forEach(atencion => { %>
+                                <div class="schedule-row">
+                                    <strong><%= atencion.especialista %></strong>
+                                    <span><%= atencion.hora_inicio %> a <%= atencion.hora_fin %></span>
+                                </div>
+                            <% }) %>
+                        </article>
+                    <% }) %>
+                </div>
+            <% } %>
+        </section>
+
+        <footer class="module-footer">
+            SICAE · Sistema de Gestión de Citas y Atención Estudiantil
+        </footer>
+    </main>
+</body>
+</html>

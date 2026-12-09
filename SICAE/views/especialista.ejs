@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del especialista | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="module-page">
+        <div class="module-container">
+
+            <header class="module-topbar">
+                <div class="module-brand">
+                    <div class="module-brand-icon">S</div>
+                    <span>SICAE</span>
+                </div>
+                <a href="/auth/logout" class="module-logout">Cerrar sesión</a>
+            </header>
+
+            <section class="module-hero specialist-welcome">
+                <span class="module-eyebrow">PANEL DE ESPECIALISTA</span>
+                <h1>¡Bienvenido(a), <%= usuario.nombre %>!</h1>
+                <p>
+                    Este es tu espacio de trabajo para administrar tus horarios y atender las solicitudes de los estudiantes.
+                </p>
+
+                <div class="specialist-area">
+                    <span>Área de atención</span>
+                    <strong>
+                        <% if (especialidad === 'psicologia') { %>
+                            Psicología
+                        <% } else if (especialidad === 'enfermeria') { %>
+                            Enfermería
+                        <% } else { %>
+                            Atención especializada
+                        <% } %>
+                    </strong>
+                </div>
+            </section>
+
+            <section class="specialist-section">
+                <div class="specialist-section-heading">
+                    <div>
+                        <span class="module-eyebrow">HERRAMIENTAS DE TRABAJO</span>
+                        <h2>Administración de servicios</h2>
+                        <p>Selecciona el módulo al que deseas ingresar.</p>
+                    </div>
+                </div>
+
+                <div class="specialist-dashboard-grid">
+
+                    <article class="specialist-dashboard-card">
+                        <div class="specialist-card-icon">◷</div>
+                        <span class="specialist-card-tag">AGENDA</span>
+                        <h3>Mi agenda</h3>
+                        <p>Consulta y administra tus días y horarios de atención.</p>
+                        <a href="/horarios" class="specialist-card-link">
+                            Administrar horarios <span>→</span>
+                        </a>
+                    </article>
+
+                    <% if (especialidad === 'psicologia') { %>
+
+                        <article class="specialist-dashboard-card">
+                            <div class="specialist-card-icon">📅</div>
+                            <span class="specialist-card-tag">SOLICITUDES</span>
+                            <h3>Solicitudes de citas</h3>
+                            <p>Revisa las solicitudes de los estudiantes y gestiona su aprobación.</p>
+                            <a href="/solicitudes-citas" class="specialist-card-link">
+                                Gestionar solicitudes <span>→</span>
+                            </a>
+                        </article>
+
+                        <article class="specialist-dashboard-card">
+                            <div class="specialist-card-icon">✓</div>
+                            <span class="specialist-card-tag">ASISTENCIAS</span>
+                            <h3>Registro de asistencias</h3>
+                            <p>Registra las citas a las que acudieron los estudiantes.</p>
+                            <a href="/atenciones/psicologia" class="specialist-card-link">
+                                Registrar asistencias <span>→</span>
+                            </a>
+                        </article>
+
+                    <% } %>
+
+                    <% if (especialidad === 'enfermeria') { %>
+
+                        <article class="specialist-dashboard-card">
+                            <div class="specialist-card-icon">✚</div>
+                            <span class="specialist-card-tag">ATENCIONES</span>
+                            <h3>Registrar atención</h3>
+                            <p>Registra las visitas de estudiantes que acuden sin cita y consulta su historial.</p>
+                            <a href="/atenciones" class="specialist-card-link">
+                                Registrar atenciones <span>→</span>
+                            </a>
+                        </article>
+
+                    <% } %>
+
+                    <article class="specialist-dashboard-card">
+                        <div class="specialist-card-icon">▤</div>
+                        <span class="specialist-card-tag">DOCUMENTACIÓN</span>
+                        <h3>Justificantes</h3>
+                        <p>Revisa, autoriza o rechaza las solicitudes de justificantes.</p>
+                        <a href="/justificantes" class="specialist-card-link">
+                            Gestionar justificantes <span>→</span>
+                        </a>
+                    </article>
+
+                </div>
+            </section>
+
+            <footer class="module-footer">
+                SICAE · Sistema de Gestión de Citas y Atención Estudiantil
+            </footer>
+        </div>
+    </main>
+</body>
+</html>

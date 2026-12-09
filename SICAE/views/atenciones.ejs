@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atenciones de Enfermería | SICAE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="module-page">
+        <div class="module-container">
+
+            <header class="module-topbar">
+                <div class="module-brand">
+                    <div class="module-brand-icon">S</div>
+                    <span>SICAE</span>
+                </div>
+                <a href="/especialista" class="module-back">← Volver al panel</a>
+            </header>
+
+            <section class="module-hero">
+                <span class="module-eyebrow">GESTIÓN DE ENFERMERÍA</span>
+                <h1>Registro de atenciones</h1>
+                <p>Registra las visitas de estudiantes que acuden sin cita y consulta su historial.</p>
+            </section>
+
+            <% if (mensaje) { %>
+                <div class="module-alert success-message"><%= mensaje %></div>
+            <% } %>
+
+            <% if (error) { %>
+                <div class="module-alert error"><%= error %></div>
+            <% } %>
+
+            <section class="module-panel">
+                <div class="module-panel-heading">
+                    <div>
+                        <span class="module-eyebrow">NUEVO REGISTRO</span>
+                        <h2>Nueva atención</h2>
+                        <p>Ingresa los datos del estudiante que recibió atención.</p>
+                    </div>
+                </div>
+
+                <form action="/atenciones/crear" method="POST" class="nursing-form">
+                    <div class="nursing-field">
+                        <label for="numero_control">Número de control del estudiante</label>
+                        <input
+                            type="text"
+                            id="numero_control"
+                            name="numero_control"
+                            placeholder="Ej. 23212210"
+                            maxlength="30"
+                            required
+                        >
+                    </div>
+
+                    <div class="nursing-field">
+                        <label for="observaciones">Observaciones administrativas (opcional)</label>
+                        <textarea
+                            id="observaciones"
+                            name="observaciones"
+                            maxlength="1000"
+                            placeholder="Información necesaria para el registro"
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="ui-button ui-button-primary">
+                        Registrar atención
+                    </button>
+                </form>
+            </section>
+
+            <section class="module-panel">
+                <div class="module-panel-heading">
+                    <div>
+                        <span class="module-eyebrow">REGISTROS REALIZADOS</span>
+                        <h2>Historial de atenciones</h2>
+                        <p>Consulta las atenciones de Enfermería registradas.</p>
+                    </div>
+                    <span class="appointment-counter"><%= atenciones.length %> registros</span>
+                </div>
+
+                <% if (atenciones.length === 0) { %>
+                    <div class="empty-state">
+                        <span class="empty-state-icon">📋</span>
+                        <h3>Sin atenciones registradas</h3>
+                        <p>Aún no hay atenciones registradas.</p>
+                    </div>
+                <% } else { %>
+                    <div class="table-responsive">
+                        <table class="modern-users-table">
+                            <thead>
+                                <tr>
+                                    <th>Estudiante</th>
+                                    <th>Número de control</th>
+                                    <th>Fecha</th>
+                                    <th>Tipo</th>
+                                    <th>Observaciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% atenciones.forEach(a => { %>
+                                    <tr>
+                                        <td><strong><%= a.nombre %> <%= a.apellidos %></strong></td>
+                                        <td><%= a.numero_control || 'No registrado' %></td>
+                                        <td>
+                                            <%= new Date(a.fecha_atencion).toLocaleString('es-MX', {
+                                                timeZone: 'America/Tijuana',
+                                                dateStyle: 'short',
+                                                timeStyle: 'short'
+                                            }) %>
+                                        </td>
+                                        <td>
+                                            <% if (a.tipo_atencion === 'sin_cita') { %>
+                                                <span class="appointment-status status-aprobada">Sin cita</span>
+                                            <% } else { %>
+                                                <span class="appointment-status status-completada">Programada</span>
+                                            <% } %>
+                                        </td>
+                                        <td><%= a.observaciones || 'Sin observaciones' %></td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } %>
+            </section>
+
+            <footer class="module-footer">
+                SICAE · Sistema de Gestión de Citas y Atención Estudiantil
+            </footer>
+        </div>
+    </main>
+</body>
+</html>
